@@ -2,7 +2,9 @@ function startBlockedMessageFilter() {
   const chatList = '[data-list-id="chat-messages"]';
   const chatItem = 'li, [role="listitem"]';
   const messageBody = '[id^="message-content-"]';
+  const replyContext = '[id^="message-reply-context-"]';
   const hiddenAttribute = "data-perathia-message-bloque";
+  const hiddenReplyAttribute = "data-perathia-apercu-bloque";
   const blockedHeader = [
     ".blockedSystemMessage",
     '[class^="blockedSystemMessage_"]',
@@ -21,6 +23,14 @@ function startBlockedMessageFilter() {
   const noticeText = /^(?:(?:\d+|un) messages? bloqu[ée]s?(?:\s*[-–—:·]?\s*(?:afficher|montrer|masquer)(?: (?:le message|les messages|tout))?)?|\d+ blocked messages?(?:\s*[-–—:·]?\s*(?:show|hide)(?: messages?)?)?)$/iu;
   const actionText = /^(?:(?:afficher|montrer|masquer)(?: (?:le message|les messages|tout))?|(?:show|hide)(?: messages?)?)$/iu;
   const actionControl = 'button, [role="button"], a[href], [tabindex="0"]';
+  const replyPlaceholder = [
+    ".repliedTextPlaceholder",
+    '[class^="repliedTextPlaceholder_"]',
+    '[class*=" repliedTextPlaceholder_"]',
+    '[class^="repliedTextPlaceholder-"]',
+    '[class*=" repliedTextPlaceholder-"]'
+  ].join(", ");
+  const blockedReplyText = /^(?:message bloqu[ée]|blocked message)$/iu;
 
   function normalize(value) {
     return value.replace(/\s+/gu, " ").trim();
@@ -41,6 +51,17 @@ function startBlockedMessageFilter() {
     if (!noticeText.test(normalize(row.textContent))) return false;
     return row.matches(actionControl) || Array.from(row.querySelectorAll(actionControl))
       .some(action => actionText.test(normalize(action.getAttribute("aria-label") || action.textContent)));
+  }
+
+  function isBlockedReply(preview) {
+    for (const element of preview.querySelectorAll(`${replyPlaceholder}, ${actionControl}`)) {
+      const label = normalize(element.getAttribute("aria-label") || element.textContent);
+      if (!blockedReplyText.test(label)) continue;
+
+      // Discord styles its reply placeholder in italics. An ordinary reply can quote the same words.
+      if (element.matches(replyPlaceholder) || getComputedStyle(element).fontStyle === "italic") return true;
+    }
+    return false;
   }
 
   function collectRow(element, rows) {
@@ -70,6 +91,9 @@ function startBlockedMessageFilter() {
     for (const row of rows) {
       if (row.isConnected && row.closest(chatList)) {
         row.toggleAttribute(hiddenAttribute, isBlockedRow(row));
+        for (const preview of row.querySelectorAll(replyContext)) {
+          preview.toggleAttribute(hiddenReplyAttribute, isBlockedReply(preview));
+        }
       }
     }
   }
@@ -100,13 +124,15 @@ function startBlockedMessageFilter() {
     subtree: true,
     characterData: true,
     attributes: true,
-    attributeFilter: ["aria-label", "class"]
+    attributeFilter: ["aria-label", "class", "id"]
   });
 
   return () => {
     observer.disconnect();
-    for (const row of document.querySelectorAll(`[${hiddenAttribute}]`)) {
-      row.removeAttribute(hiddenAttribute);
+    for (const attribute of [hiddenAttribute, hiddenReplyAttribute]) {
+      for (const element of document.querySelectorAll(`[${attribute}]`)) {
+        element.removeAttribute(attribute);
+      }
     }
   };
 }

@@ -1,10 +1,19 @@
 DISCORD SANS MESSAGES BLOQUÉS
-Version 1.0.1
+Version 1.2.0
 
 L'extension masque dans le fil de discussion les groupes que Discord marque
 comme bloqués, avec leur compteur et leur bouton « Montrer » ou « Afficher ». Elle utilise
 les blocages déjà configurés dans Discord. Le masquage se fait sur ton appareil,
 sans connexion supplémentaire ni collecte.
+
+Dans une réponse à un message bloqué, le bandeau qui affiche l'ancien
+pseudo et la mention « Message bloqué » est masqué. Le texte de la réponse,
+son auteur, ses pièces jointes et ses réactions restent visibles.
+
+Sur Windows avec BetterDiscord, le filtre masque aussi les comptes bloqués
+dans la liste des membres et les listes de participants des salons vocaux.
+Il reconnaît les comptes par leur identifiant Discord, même après un changement
+de pseudo. Le masquage s'actualise quand tu bloques ou débloques un compte.
 
 CHROME OU EDGE
 
@@ -27,9 +36,8 @@ BetterDiscord est une modification non officielle du client. Discord interdit
 dans ses conditions les logiciels non autorisés conçus pour modifier ses services.
 https://discord.com/terms
 
-Le périmètre de cette version est le fil de discussion sur ordinateur. Les
-résultats de recherche, les extraits dans les réponses et le mobile sont hors
-périmètre. Une mise à jour de l'interface Discord peut nécessiter un ajustement.
+L'extension Chrome et Edge couvre le fil de discussion. Une mise à jour de
+l'interface Discord peut nécessiter un ajustement.
 
 Pour retrouver l'affichage d'origine, désactive l'extension ou le plugin
 et recharge Discord.

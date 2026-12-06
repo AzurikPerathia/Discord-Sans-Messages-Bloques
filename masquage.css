@@ -4,7 +4,8 @@
   [class^="blockedSystemMessage_"],
   [class*=" blockedSystemMessage_"],
   [class^="blockedSystemMessage-"],
-  [class*=" blockedSystemMessage-"]
+  [class*=" blockedSystemMessage-"],
+  [id^="message-reply-context-"][data-perathia-apercu-bloque]
 ) {
   display: none !important;
 }

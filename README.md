@@ -1,6 +1,8 @@
 # Discord sans messages bloqués
 
-Masque les compteurs de messages bloqués et leur bouton **Montrer** dans le fil de discussion Discord. Le filtre utilise les blocages déjà configurés sur ton compte et s’applique automatiquement quand tu changes de salon.
+Masque les compteurs de messages bloqués et leur bouton **Montrer** dans le fil de discussion Discord. Dans une réponse à un message bloqué, il masque le bandeau de citation et garde la réponse visible. Le filtre utilise les blocages déjà configurés sur ton compte et s’applique automatiquement quand tu changes de salon.
+
+Sur **Discord Windows avec BetterDiscord**, il masque aussi les comptes bloqués dans la liste des membres et sous les salons vocaux. Leur identifiant Discord sert à les reconnaître, même quand ils changent de pseudo.
 
 ## Installation
 
@@ -21,6 +23,6 @@ Télécharge `Discord-Sans-Messages-Bloques.zip` dans les [releases](../../relea
 
 ## Fonctionnement
 
-Le filtre s’exécute localement. Il reconnaît les groupes bloqués dans le fil et prend en charge les libellés français et anglais. Le périmètre couvre les groupes de messages dans le chat sur ordinateur. Discord conserve ses réglages de blocage et ses messages.
+Le filtre s’exécute localement. Il reconnaît les groupes et aperçus bloqués dans le fil et prend en charge les libellés français et anglais. L’extension Chrome et Edge couvre le fil de discussion. Discord conserve ses réglages de blocage et ses messages.
 
 BetterDiscord est une modification non officielle du client. Consulte les [conditions d’utilisation de Discord](https://discord.com/terms) avant de l’installer.
