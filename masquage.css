@@ -1,0 +1,10 @@
+[data-list-id="chat-messages"] :is(
+  [data-perathia-message-bloque],
+  .blockedSystemMessage,
+  [class^="blockedSystemMessage_"],
+  [class*=" blockedSystemMessage_"],
+  [class^="blockedSystemMessage-"],
+  [class*=" blockedSystemMessage-"]
+) {
+  display: none !important;
+}

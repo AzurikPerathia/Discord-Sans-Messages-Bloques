@@ -1,0 +1,35 @@
+DISCORD SANS MESSAGES BLOQUÉS
+Version 1.0.1
+
+L'extension masque dans le fil de discussion les groupes que Discord marque
+comme bloqués, avec leur compteur et leur bouton « Montrer » ou « Afficher ». Elle utilise
+les blocages déjà configurés dans Discord. Le masquage se fait sur ton appareil,
+sans connexion supplémentaire ni collecte.
+
+CHROME OU EDGE
+
+1. Extrais le ZIP dans un emplacement où tu souhaites garder les fichiers.
+2. Ouvre chrome://extensions dans Chrome ou edge://extensions dans Edge.
+3. Active le « Mode développeur », puis clique sur « Charger l'extension non
+   empaquetée » (le nom du bouton peut légèrement varier).
+4. Sélectionne le sous-dossier Extension-Chrome-Edge qui contient manifest.json.
+5. Ouvre Discord sur https://discord.com/app ou recharge son onglet.
+
+APPLICATION WINDOWS AVEC BETTERDISCORD
+
+1. Dans Discord, ouvre Paramètres utilisateur, puis BetterDiscord > Plugins.
+2. Clique sur « Open Plugins Folder » ou « Ouvrir le dossier des plugins ».
+3. Copie SansMessagesBloques.plugin.js depuis Plugin-BetterDiscord dans ce
+   dossier, puis active « Sans messages bloqués » dans la liste.
+4. Recharge Discord pour refermer les groupes que tu aurais déjà ouverts.
+
+BetterDiscord est une modification non officielle du client. Discord interdit
+dans ses conditions les logiciels non autorisés conçus pour modifier ses services.
+https://discord.com/terms
+
+Le périmètre de cette version est le fil de discussion sur ordinateur. Les
+résultats de recherche, les extraits dans les réponses et le mobile sont hors
+périmètre. Une mise à jour de l'interface Discord peut nécessiter un ajustement.
+
+Pour retrouver l'affichage d'origine, désactive l'extension ou le plugin
+et recharge Discord.

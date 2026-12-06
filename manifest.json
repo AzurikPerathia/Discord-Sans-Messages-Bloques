@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Discord sans messages bloqués",
+  "version": "1.0.1",
+  "description": "Masque les lignes de messages bloqués dans le chat Discord, y compris le bouton pour les afficher.",
+  "content_scripts": [
+    {
+      "matches": ["https://discord.com/*"],
+      "css": ["masquage.css"],
+      "js": ["masquage.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
